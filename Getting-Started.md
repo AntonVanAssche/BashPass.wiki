@@ -13,7 +13,6 @@
 **Synchronization support**:
 
 -  `rsync`
--  `openssh`
 
 ## Installation
 
