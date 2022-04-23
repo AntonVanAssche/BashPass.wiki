@@ -111,8 +111,6 @@ Enter the key ID of the GPG key you want to use: 91082EE1
 Enter the email address you created the gpg key with: example@gmail.com
 ```
 
-# Basic usage
-
 ## Updating
 
 To update BashPass to the latest version, you can clone the repo and run the `update.sh` script or the simple one-liner below.
