@@ -18,7 +18,7 @@
 
 ### Generating your GPG key
 
-Before you install BashPass, you'll have to generate a GPG key. Run the following command in your terminal to start key generation process.
+Before you install BashPass, you'll have to generate a GPG key. Run the following command in your terminal to start key generation process:
 
 ```bash
 $ gpg --full-generate-key
@@ -87,23 +87,79 @@ uid           [ultimate] Bashpass (Key to use BashPass) <example@gmail.com>
 sub   rsa3072 2022-04-22 [E]
 ```
 
-Note you can see the key fingerprint (`86F27E3CAA49BB273653B39763BBB2BD91082EE1`), this string contains the key ID. This are the last 8 characters (`91082EE1`) of the fingerprint. This part is important to remember, you'll need this later to configure BashPass.
+Note you can see the key fingerprint (`86F27E3CAA49BB273653B39763BBB2BD91082EE1`), this string contains the key ID. This are the last 8 characters (`91082EE1`) of the fingerprint. This part is important to remember, you'll need this later to configure BashPass (see: [Post installation](#post-installation)).
 
-### Running the installer
+### Installation using the installer (recommended)
 
-Once you have generated your GPG key, it's time to install BashPass. For this you can clone the repo and run the `install.sh` script or the simple one-liner below. This command will download the latest version of BashPass and install it for you.
+Once you have generated your GPG key, it's time to install BashPass. For this you can clone the repo and run the `install.sh` script or the simple one-liner below. This command will download the latest version of BashPass and install it for you:
 
 ```bash
 $ bash -c "$(wget -qO - https://raw.githubusercontent.com/AntonVanAssche/BashPass/master/scripts/install.sh)"
 ```
 
-After installation, you'll have to add `.local/bin` to your PATH to use BashPass. Add the following line in your `.bashrc` file.
+## Installation using the tarball
+
+An alternative to running the installer is to manually install BashPass using the [tarballs](https://github.com/AntonVanAssche/BashPass/releases/latest/) on the release page. Follow the instructions below to manually install BashPass. First you need to download the tarball, this can be done by using your browser of choice or by running the commands below:
+
+**NOTE**: Replace the `X.X` (example: `2.0`) with the corresponding version number in all commands below.
+
+```bash
+$ wget -O BashPass-X.X.tar.gz https://github.com/AntonVanAssche/BashPass/archive/refs/tags/X.X.tar.gz
+$ wget -O BashPass-X.X.tar.gz.asc https://github.com/AntonVanAssche/BashPass/releases/download/X.X/BashPass-X.X.tar.gz.asc
+```
+
+The provided tarballs are signed with the following PGP key: [AB592CC1A4D17E654ED55FE83FF8016D27683E3E](https://keyserver.ubuntu.com/pks/lookup?search=0x3ff8016d27683e3e&op=vindex). A copy of this public key can be found on the [release](https://github.com/AntonVanAssche/BashPass/releases/download/2.0/BashPass-2.0.pub) page. This key allows you to verify the tarball. Although this step isn't required, it is recommended. If you do decide to verify the tarball you can download the PGP key by use this command:
+
+```bash
+$ wget -O BashPass-X.X.pub https://github.com/AntonVanAssche/BashPass/archive/refs/tags/BashPass-X.X.pub
+```
+
+Now import the PGP key with `gpg` by doing the following:
+
+```bash
+$ gpg --import BashPass-X.X.pub
+```
+
+Once the PGP key is imported, you can finally verify the tarball. This can be done with this command:
+
+```bash
+$ gpg --verify BashPass-X.X.tar.gz.asc
+```
+
+The output should look like this:
+
+```
+gpg: assuming signed data in 'BashPass-2.0.tar.gz'
+gpg: Signature created Sat April 23 18:37:51 2022 CEST
+gpg: Use RSA key AB592CC1A4D17E654ED55FE83FF8016D27683E3E
+gpg: Good signature of "Anton Van Assche (git) <vanasscheanton@gmail.com>" [unknown]
+```
+
+Now it's time to extract the tarball, you can do this with the following command:
+
+```bash
+$ tar -xvzf BashPass-X.X.tar.gz
+```
+
+Once the tarball is extracted, it is time to create the necessary folders and copy all the files to the corresponding folder. To do so run the commands below:
+
+```bash
+$ mkdir -p ~/.config/bashpass/
+$ mkdir -p ~/.local/share/bashpass/
+$ mkdir -p ~/.local/bin/
+$ cp -r BashPass-X.X/bashpass ~/.local/bin/
+$ cp -r BashPass-X.X/config/ ~/.config/bashpass/
+```
+
+### Post installation
+
+After installation, you'll have to add `.local/bin` to your `PATH` variable to use BashPass. Add the following line in your `.bashrc` file.
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-When you start BashPass for the first time you'll be prompted with the question to enter the name of the GPG key you want to use. After entering the name a you'll be asked to enter the e-mail address you've used to generate the key.
+When you start BashPass for the first time you'll be prompted with the question to enter the key ID of the key you generated (see: [Generating your gpg key](#generating-your-gpg-key)). After entering the name a you'll be asked to enter the e-mail address you've used to generate the key.
 
 ```
 Enter the key ID of the GPG key you want to use: 91082EE1
@@ -112,7 +168,7 @@ Enter the email address you created the gpg key with: example@gmail.com
 
 ## Updating
 
-To update BashPass to the latest version, you can clone the repo and run the `update.sh` script or the simple one-liner below.
+To update BashPass to the latest version, you can clone the repo and run the `update.sh` script or the simple one-liner below. This command will download the latest version of BashPass and install it for you:
 
 ```bash
 $ bash -c "$(wget -qO - https://raw.githubusercontent.com/AntonVanAssche/BashPass/master/scripts/update.sh)"
@@ -120,7 +176,7 @@ $ bash -c "$(wget -qO - https://raw.githubusercontent.com/AntonVanAssche/BashPas
 
 ## Uninstalling
 
-To uninstall BashPass, you can clone the repo and run the `uninstall.sh` script or the simple one-liner below.
+To uninstall BashPass, you can clone the repo and run the `uninstall.sh` script or the simple one-liner below. This command will remove your current installation of BashPass:
 
 ```bash
 $ bash -c "$(wget -qO - https://raw.githubusercontent.com/AntonVanAssche/BashPass/master/scripts/uninstall.sh)"
