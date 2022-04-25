@@ -97,7 +97,7 @@ Once you have generated your GPG key, it's time to install BashPass. For this yo
 $ bash -c "$(wget -qO - https://raw.githubusercontent.com/AntonVanAssche/BashPass/master/scripts/install.sh)"
 ```
 
-## Installation using the tarball
+### Installation using the tarball
 
 An alternative to running the installer is to manually install BashPass using the [tarballs](https://github.com/AntonVanAssche/BashPass/releases/latest/) on the release page. Follow the instructions below to manually install BashPass. First you need to download the tarball, this can be done by using your browser of choice or by running the commands below:
 
