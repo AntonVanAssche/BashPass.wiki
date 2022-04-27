@@ -108,19 +108,13 @@ $ wget -O BashPass-X.X.tar.gz https://github.com/AntonVanAssche/BashPass/archive
 $ wget -O BashPass-X.X.tar.gz.asc https://github.com/AntonVanAssche/BashPass/releases/download/X.X/BashPass-X.X.tar.gz.asc
 ```
 
-The provided tarballs are signed with the following PGP key: [AB592CC1A4D17E654ED55FE83FF8016D27683E3E](https://keyserver.ubuntu.com/pks/lookup?search=0x3ff8016d27683e3e&op=vindex). A copy of this public key can be found on the [release](https://github.com/AntonVanAssche/BashPass/releases/download/2.0/BashPass-2.0.pub) page. This key allows you to verify the tarball. Although this step isn't required, it is recommended. If you do decide to verify the tarball you can download the PGP key by use this command:
+The provided tarballs are signed with the following PGP key: [AB592CC1A4D17E654ED55FE83FF8016D27683E3E](https://keyserver.ubuntu.com/pks/lookup?search=0x3ff8016d27683e3e&op=vindex). A copy of this public key can be found on the [release](https://github.com/AntonVanAssche/BashPass/releases/download/2.0/BashPass-2.0.pub) page. This key allows you to verify the tarball. Although this step isn't required, it is recommended. If you do decide to verify the tarball you can import the PGP key by using this command:
 
 ```bash
-$ wget -O BashPass-X.X.pub https://github.com/AntonVanAssche/BashPass/archive/refs/tags/BashPass-X.X.pub
+$ gpg --keyserver keyserver.ubuntu.com --recv-keys 0x3ff8016d27683e3e
 ```
 
-Now import the PGP key with `gpg` by doing the following:
-
-```bash
-$ gpg --import BashPass-X.X.pub
-```
-
-Once the PGP key is imported, you can finally verify the tarball. This can be done with this command:
+Once the PGP key is imported, you can verify the tarball. This can be done with this command:
 
 ```bash
 $ gpg --verify BashPass-X.X.tar.gz.asc
