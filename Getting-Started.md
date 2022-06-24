@@ -97,6 +97,14 @@ Once you have generated your GPG key, it's time to install BashPass. For this yo
 $ bash -c "$(wget -qO - https://raw.githubusercontent.com/AntonVanAssche/BashPass/master/scripts/install.sh)"
 ```
 
+If that fails, you probably don't have `wget`, so try `curl`:
+
+```bash
+$ bash -c "$(curl -so - https://raw.githubusercontent.com/AntonVanAssche/BashPass/master/scripts/install.sh)"
+```
+
+If both options fail, you probably have neither `wget` nor `curl`, so try installing one of them and then try running the one-liners again. You can check if you have one of them installed by running `command -v wget` or `command -v curl`, this should return the path where the binary is located.
+
 ### Installation using the tarball
 
 An alternative to running the installer is to manually install BashPass using the [tarballs](https://github.com/AntonVanAssche/BashPass/releases/latest/) on the release page. Follow the instructions below to manually install BashPass. First you need to download the tarball, this can be done by using your browser of choice or by running the commands below:
@@ -168,6 +176,14 @@ To update BashPass to the latest version, you can clone the repo and run the `up
 $ bash -c "$(wget -qO - https://raw.githubusercontent.com/AntonVanAssche/BashPass/master/scripts/update.sh)"
 ```
 
+If that fails, you probably don't have `wget`, so try `curl`:
+
+```bash
+$ bash -c "$(curl -so - https://raw.githubusercontent.com/AntonVanAssche/BashPass/master/scripts/update.sh)"
+```
+
+If both options fail, you probably have neither `wget` nor `curl`, so try installing one of them and then try running the one-liners again. You can check if you have one of them installed by running `command -v wget` or `command -v curl`, this should return the path where the binary is located.
+
 ## Uninstalling
 
 To uninstall BashPass, you can clone the repo and run the `uninstall.sh` script or the simple one-liner below. This command will remove your current installation of BashPass:
@@ -175,3 +191,11 @@ To uninstall BashPass, you can clone the repo and run the `uninstall.sh` script 
 ```bash
 $ bash -c "$(wget -qO - https://raw.githubusercontent.com/AntonVanAssche/BashPass/master/scripts/uninstall.sh)"
 ```
+
+If that fails, you probably don't have `wget`, so try `curl`:
+
+```bash
+$ bash -c "$(curl -so - https://raw.githubusercontent.com/AntonVanAssche/BashPass/master/scripts/uninstall.sh)"
+```
+
+If both options fail, you probably have neither `wget` nor `curl`, so try installing one of them and then try running the one-liners again. You can check if you have one of them installed by running `command -v wget` or `command -v curl`, this should return the path where the binary is located.
