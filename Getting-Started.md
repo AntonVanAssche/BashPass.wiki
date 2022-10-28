@@ -8,7 +8,7 @@
 
 **Clipboard support**:
 
--  `xclip`
+-  `xclip` or `xsel`
 
 **Synchronization support**:
 
