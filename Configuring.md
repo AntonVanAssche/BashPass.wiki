@@ -1,7 +1,7 @@
 BashPass has a configuration file located at `~/.config/bashpass/bashpass.conf`. Here you can change a few basic things like the email address, the default location where your passwords are stored, and a few other settings. Below you can find the default configuration file.
 
 ```
-version: 2.3
+version: 3.0
 location: .local/share/bashpass
 timer: 10
 length: 14
@@ -67,3 +67,20 @@ length: 14
 ```
 length: 25
 ```
+
+## Configuring the git repository url
+
+In case you want to use the `synchronize` functionality you'll have to configure a url that BashPass will use to push to the remote git repository.
+This can be configured by adding the following line to your config file.
+
+```
+gitRepo: <URL TO THE GIT REPOSITORY>
+```
+
+**Example**: if you want BashPass to use `AntonVanAssche/BashPass` as the remote repository. You'll have to update the line to:
+
+```
+gitRepo: git@github.com:AntonVanAssche/BashPass.git
+```
+
+**NOTE**: it's recommended to use the `SSH` option as shown above.

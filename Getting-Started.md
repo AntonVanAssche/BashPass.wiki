@@ -12,7 +12,7 @@
 
 **Synchronization support**:
 
--  `rsync`
+-  `git`
 
 ## Installation
 

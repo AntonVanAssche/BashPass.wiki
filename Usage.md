@@ -7,18 +7,22 @@ In case you don't now the correct option you can always run `bashpass` with the 
 **Note**: the `[name]` is optional.
 
 ```
-bashpass [option] [name]                    - Basic command structure.
+bashpass [option] [name]                            - Basic command structure.
 
 Options:
---help     or -h                            - Show this help message.
---version  or -v                            - Show the version number
---list     or -l                            - List all password.
---add      or -a                     [name] - Add a password.
---update   or -u                     [name] - Update a password.
---delete   or -d                     [name] - Delete a password.
---show     or -s                     [name] - Show a password.
---copy     or -c                     [name] - Copy a password to the clipboard.
---sync     or -S  [upload|download]  [name] - Synchronize a password with a other device on your local network.
+--help      or -h                                   - Show this help message.
+--version   or -v                                   - Show the version number
+--list      or -l                                   - List all password.
+--add       or -a                            [name] - Add a password.
+--update    or -u                            [name] - Update a password.
+--delete    or -d                            [name] - Delete a password.
+--show      or -s                            [name] - Show a password.
+--copy      or -c                            [name] - Copy a password to the clipboard.
+--sync      or -S    [synchronize option]           - Synchronize password(s) with a git repository.
+
+Synchronize options:
+    upload       - Synchronize remote password(s) with locally stored ones.
+    download     - Synchronize local password(s) with remotely stored ones.
 ```
 
 Examples:
@@ -85,38 +89,28 @@ $ bashpass --copy [password]
 
 ## Synchronize a password
 
-This feature allows you to import/export a password from/to another device. This option requires `rsync` to be installed on your system. This option can used like shown below.
+This feature allows you to synchronize your local passwords with a remote git repository.
+The synchronize functionality requires `git` to be installed on your system.
+It's recommended to setup a `SSH` key with the remote git server.
+Whether this is a locally hosted one or a third-party (like GitHub) is up to the user, eather way BashPass should work with boty options.
+It's up to the user to setup his passwords stored location (default: `~/.local/share/bashpass/`) as a git repository.
 
-**Note**: you'll have to import/export your GPG keys to/from the other device. You can follow [this guide](https://www.debuntu.org/how-to-importexport-gpg-key-pair/) for importing and exporting your GPG keys,
+**Note**: BashPass will **ONLY** use the main/master branch of the repository.
+
+**NOTE**: you'll have to import your GPG key on every device you want to use the synchronization functionality. You can follow this guide <https://www.debuntu.org/how-to-importexport-gpg-key-pair/> for importing and exporting your GPG keys.
 
 ### Upload
 
-To upload a password to another device on your local network, run the following command.
-
-**Note**: this will upload the password to the default location (`~/.local/share/bashpass/`).
+The `upload` option will upload ***ALL*** local changes to the remote git repository.
 
 ```bash
-$ bashpass --sync upload password
-```
-
-In case you want to upload all your passwords to another device, you can run the following command.
-
-```bash
-$ bashpass --sync upload all
+$ bashpass --sync upload
 ```
 
 ### Download
 
-To download a password from another device on your local network, run the following command.
-
-**Note**: this will download the password from the default location (`~/.local/share/bashpass/`).
+The `download` option will download ***ALL*** changes from the remote git repository to the user's local machine.
 
 ```bash
-$ bashpass --sync download password
-```
-
-In case you want to upload all your passwords to another device, you can run the following command.
-
-```bash
-$ bashpass --sync download all
+$ bashpass --sync download
 ```
