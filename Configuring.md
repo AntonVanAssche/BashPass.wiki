@@ -1,4 +1,6 @@
-BashPass has a configuration file located at `~/.config/bashpass/bashpass.conf`. Here you can change a few basic things like the email address, the default location where your passwords are stored, and a few other settings. Below you can find the default configuration file.
+The BashPass configuration file can be found at `~/.config/bashpass/bashpass.conf`.
+In this file, you can make several changes such as the email address, default location where passwords are stored, and other settings.
+The default configuration file is shown below.
 
 ```
 version: 3.0
@@ -7,80 +9,90 @@ timer: 10
 length: 14
 ```
 
-## Configuring the location where passwords are stored
+## Configuring the Location where Passwords are Stored
 
-By default BashPass stores the passwords the following directory `~/.local/share/bashpass/`. In case you want to change the location you'll have to change the following line in the config file.
+By default, BashPass stores passwords in the directory `~/.local/share/bashpass/`.
+If you want to change the location, you need to modify the following line in the config file:
 
 ```
 location: .local/share/bashpass
 ```
 
-**Example**: if you want to store the passwords in `.bashpass/passwords/`. You'll have to update the line to:
+**Example**: To store passwords in `.bashpass/passwords/`, update the line to:
 
-**Note**: The new location has to be located inside **your home** (`~`) directory.
+**Note**: The new location must be within **your home** (`~`) directory.
 
 ```
 location: .bashpass/passwords/
 ```
 
-## Configuring the e-mail address
+## Configuring the Email Address
 
-Changing the e-mail address isn't recommended but in case you need to do this here you go. To update the e-mail address you'll have to update the following line in the config file.
+It is not recommended to change the email address.
+However, if you need to, update the following line in the config file:
 
 ```
 email: email@gmail.com
 ```
 
-**Example**: if you want to update the e-mail address to `newemail@gmail.com`. You'll have to update the line to:
+**Example**: To update the email address to `newemail@gmail.com`, update the line to:
 
-**Note**: when you update the e-mail address you'll have to generate a new GPG key. You will also be unable to read your passwords you have stored with the old e-mail address.
+**Note**: After updating the email address, you need to generate a new GPG key.
+You will also be unable to read your passwords that were stored with the old email address.
 
 ```
 email: newemail@gmail.com
 ```
 
-## Configuring the clipboard timer
+## Configuring the Clipboard Timer
 
-By default BashPass has a timer of `10` seconds. This value is the amount of seconds you have to paste your password you copied using the `copy` option. The duration of the timer can be changed in the config file. To change this edit the following line.
+By default, the timer for copying passwords is set to `10` seconds.
+This timer is the duration you have to paste the password that you copied using the `copy` option.
+You can modify the duration of the timer in the config file by editing the following line:
 
 ```
 timer: 10
 ```
 
-**Example**: if you want to update the timer to `15` seconds. You'll have to update the line to:
+**Example**: To update the timer to `15` seconds, update the line to:
 
 ```
 timer: 15
 ```
 
-## Configuring the default password length
 
-By default all random generated passwords will be 14 characters long when no specific length is given when prompted (since version: `2.0`). You can however change this to as many characters you want.
-This can be done by editing the following line in the config file.
+## Configuring the Default Password Length
+
+The default length for all randomly generated passwords is `14` characters if no specific length is given when prompted (since version: `2.0`).
+You can change this length to as many characters as you want by editing the following line in the config file:
 
 ```
 length: 14
 ```
 
-**Example**: if you want to update the default password length to `25` characters long. You'll have to update the line to:
+
+**Example**: To update the default password length to `25` characters, update the line to:
 
 ```
 length: 25
 ```
 
-## Configuring the git repository url
 
-In case you want to use the `synchronize` functionality you'll have to configure a url that BashPass will use to push to the remote git repository.
-This can be configured by adding the following line to your config file.
+## Configuring the Git Repository URL
+
+If you want to use the `synchronize` functionality, you need to configure a URL that BashPass will use to push to the remote Git repository.
+You can configure this by adding the following line to your config file:
 
 ```
 gitRepo: <URL TO THE GIT REPOSITORY>
 ```
 
-**Example**: if you want BashPass to use `AntonVanAssche/BashPass` as the remote repository. You'll have to update the line to:
+
+**Example**: To use `AntonVanAssche/BashPass` as the remote repository, update the line to:
 
 ```
 gitRepo: git@github.com:AntonVanAssche/BashPass.git
 ```
 
-**NOTE**: it's recommended to use the `SSH` option as shown above.
+
+**Note**: It is recommended to use the `SSH` option as shown above.
